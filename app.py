@@ -9,8 +9,8 @@ from langchain_groq import ChatGroq
 # ==============================
 load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
 
-groq_api_key = os.getenv("GROQ_API_KEY")
-LANGSMITH_API_KEY = os.getenv("LANGSMITH_API_KEY")
+groq_api_key = st.secrets("GROQ_API_KEY")
+LANGSMITH_API_KEY = st.secrets("LANGSMITH_API_KEY")
 if not groq_api_key:
     st.error("GROQ_API_KEY is missing. Add it to the .env file.")
     st.stop()
