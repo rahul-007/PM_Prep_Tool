@@ -1,24 +1,28 @@
 import os
 import streamlit as st
-from langchain.prompts import ChatPromptTemplate
-from langchain_google_genai import ChatGoogleGenerativeAI
+from dotenv import load_dotenv
 from langchain_core.messages import HumanMessage, AIMessage
 from langchain_groq import ChatGroq
 
 # ==============================
 # API Key Config
 # ==============================
-groq_api_key = st.secrets["GROQ_API_KEY"]
-LANGSMITH_API_KEY = st.secrets.get("LANGSMITH_API_KEY")
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
+
+groq_api_key = os.getenv("GROQ_API_KEY")
+LANGSMITH_API_KEY = os.getenv("LANGSMITH_API_KEY")
+if not groq_api_key:
+    st.error("GROQ_API_KEY is missing. Add it to the .env file.")
+    st.stop()
 
 # Initialize LLM
-llm = ChatGroq(model="Llama3-70b-8192",groq_api_key=groq_api_key)
+llm = ChatGroq(model="openai/gpt-oss-120b",groq_api_key=groq_api_key)
 
 # LangSmith Monitoring Setup
 if LANGSMITH_API_KEY:
     os.environ["LANGSMITH_API_KEY"] = LANGSMITH_API_KEY
     os.environ["LANGCHAIN_TRACING_V2"] = "true"
-    os.environ["LANGCHAIN_PROJECT"] = "PM Job Prep Assistant"
+    os.environ["LANGCHAIN_PROJECT"] = "PM Interview Prep"
 
 # ==============================
 # Streamlit UI
